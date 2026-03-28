@@ -1,0 +1,17 @@
+# dbt core and adapter requirements
+
+# Core
+dbt-core>=1.7.0
+
+# Warehouse adapters - uncomment as needed
+dbt-redshift>=1.7.0      # For Amazon Redshift
+dbt-databricks>=1.7.0    # For Databricks
+
+# Optional: testing and utilities
+dbt-utils>=1.1.0         # Utility macros (if needed)
+pytest>=7.0              # For Python-based tests
+
+# Development
+black>=23.0              # Code formatting
+ruff>=0.1.0              # Linting
+mypy>=1.0                # Type checking

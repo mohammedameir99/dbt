@@ -1,0 +1,33 @@
+# dbt profiles for Amplitude events Analytics
+# Copy this to ~/.dbt/profiles.yml and fill in your credentials
+
+analytics:
+  outputs:
+    # Redshift target
+    redshift:
+      type: redshift
+      host: [redshift-cluster-name.region.redshift.amazonaws.com]
+      user: [username]
+      password: [password]
+      port: 5439
+      dbname: [database_name]
+      schema: [schema_name]
+      threads: 4
+      keepalives_idle: 0
+      # Use IAM auth instead of password (recommended)
+      # iam_profile: [profile_name]
+
+    # Databricks target
+    databricks:
+      type: databricks
+      host: [workspace-hostname]
+      http_path: [sql-warehouse-path]
+      token: [personal-access-token]
+      schema: [schema_name]
+      catalog: [catalog_name]  # Unity Catalog
+      threads: 4
+      connect_retries: 3
+      connect_timeout: 10
+
+  # Default target (change based on environment)
+  target: redshift  # or 'databricks'

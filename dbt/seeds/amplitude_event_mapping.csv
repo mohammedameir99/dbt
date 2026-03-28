@@ -1,0 +1,12 @@
+amplitude_event_name,mapped_event_name,event_category,event_type,description,is_active
+user_signup,user_onboarded,engagement,conversion,User completed signup flow,true
+app_opened,session_start,engagement,interaction,App or web session initiated,true
+page_view,page_viewed,engagement,interaction,Page or screen viewed,true
+button_clicked,interaction_triggered,engagement,interaction,User clicked button,true
+form_submitted,form_completed,engagement,conversion,User submitted form,true
+purchase_completed,transaction_completed,commerce,conversion,Purchase transaction completed,true
+payment_failed,transaction_failed,commerce,error,Payment transaction failed,true
+user_logout,session_end,engagement,interaction,User logged out,true
+feature_accessed,feature_usage,engagement,interaction,User accessed feature,true
+error_occurred,error_event,system,error,Application error occurred,true
+api_call_made,api_request,system,interaction,API request made,true

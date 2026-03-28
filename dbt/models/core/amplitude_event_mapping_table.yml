@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: amplitude_event_mapping_table
+    description: "Mapping table that consolidates Amplitude events with normalized event names and categories"
+    meta:
+      owner: analytics_team
+      maturity: production
+    columns:
+      - name: event_id
+        description: "Unique identifier for the event"
+        data_tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "Amplitude user ID"
+        data_tests:
+          - not_null
+      - name: event_timestamp
+        description: "Timestamp when event occurred"
+        data_tests:
+          - not_null
+      - name: amplitude_event_name
+        description: "Original event name from Amplitude"
+        data_tests:
+          - not_null
+      - name: mapped_event_name
+        description: "Normalized event name for analytics"
+        data_tests:
+          - not_null
+      - name: event_category
+        description: "Category of the event (engagement, commerce, system, etc)"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['engagement', 'commerce', 'system', 'other']
+      - name: is_mapped
+        description: "Whether the event has a mapping definition"
+        data_tests:
+          - not_null
+      - name: is_unmapped
+        description: "Flag for unmapped events requiring new mappings"
+        data_tests:
+          - not_null
